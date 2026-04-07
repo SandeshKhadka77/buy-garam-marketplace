@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  body { @apply font-sans text-text-primary bg-neutral-bg antialiased; }
+  h1,h2,h3,h4 { @apply font-display font-semibold; }
+  ::selection { @apply bg-blue-100 text-blue-900; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[.98]; }
+  .btn-primary { @apply btn bg-action-primary text-white hover:bg-action-primary-hover; }
+  .btn-secondary { @apply btn bg-neutral-surface border border-neutral-border text-text-primary hover:bg-neutral-bg; }
+  .btn-danger  { @apply btn bg-error text-white hover:opacity-90; }
+  .btn-outline { @apply btn border-2 border-neutral-border text-text-secondary hover:bg-neutral-surface hover:text-text-primary; }
+  .btn-ghost   { @apply btn text-text-secondary hover:bg-neutral-surface; }
+  .btn-sm      { @apply px-3 py-1.5 text-xs; }
+
+  .input { @apply w-full border border-neutral-border rounded-lg px-4 py-2.5 text-sm bg-neutral-surface focus:outline-none focus:ring-2 focus:ring-action-primary/25 focus:border-action-primary transition-colors; }
+  .label { @apply block text-sm font-medium text-text-secondary mb-1.5; }
+
+  .card { @apply bg-white rounded-xl border border-gray-200 shadow-sm; }
+  .badge { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold; }
+
+  .page { @apply animate-slide-up; }
+  .section { @apply max-w-7xl mx-auto px-4 sm:px-6; }
+.section-title { @apply font-display text-3xl font-bold text-text-primary tracking-tight; }
+
+  .table-row { @apply hover:bg-gray-50 transition-colors; }
+  .th { @apply px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider; }
+  .td { @apply px-4 py-3 text-sm text-gray-700; }
+}
+
+/* Product card hover */
+.product-card .product-img { transition: transform 0.35s ease; }
+.product-card:hover .product-img { transform: scale(1.05); }
+
+/* Sidebar nav active */
+.admin-nav-item { @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-text-secondary hover:bg-action-primary/10 hover:text-action-primary transition-colors cursor-pointer; }
+.admin-nav-item.active { @apply bg-action-primary text-white hover:bg-action-primary-hover hover:text-white; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
